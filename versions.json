@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "package": "com.userdeep.t3code",
+  "revision": 1,
+  "t3": "0.1.16",
+  "codex": "0.177.4",
+  "opencode": "2.5.1",
+  "arch": "arm64-v8a",
+  "layers": [
+    {
+      "name": "ubuntu",
+      "size": 22069266,
+      "sha256": "b5926b374f5fa24ce6e199f0aeefce81420980efcde51e4578bcdc4071c1b432"
+    },
+    {
+      "name": "lite",
+      "size": 61539415,
+      "sha256": "f8056a4479c934fa82538d1f1f1e44033df3dfa270943088be9994d9fa2f00fd"
+    },
+    {
+      "name": "t3",
+      "size": 137230281,
+      "sha256": "abcfedfe3d78d712624c8ed4a5ef7e7dd3a12d8ee4131606c9663af88223d1e6"
+    },
+    {
+      "name": "codex",
+      "size": 105321795,
+      "sha256": "8b020791a089a34edd7b8ea9cc6f3cab5a640ac55cc9c244e9b4bd02760e0e8b"
+    },
+    {
+      "name": "opencode",
+      "size": 104658232,
+      "sha256": "c9ffde0b664bab0be1fa9a54c26a89a8236c56ab847681a2c47786856db55e2a"
+    }
+  ]
+}
