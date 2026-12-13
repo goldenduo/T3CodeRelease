@@ -1,6 +1,6 @@
 # Pocket Agent for T3 Code • ARM64 runtime
 
-[Get Pocket Agent for T3 Code](https://userdeep.com/t3code/) from UserDeep. The Android app installs these files directly and checks the signed manifest before starting the environment. Your phone keeps the projects and conversations.
+[Get Pocket Agent for T3 Code](https://t3code.userdeep.com/) from UserDeep. The Android app installs these files directly and checks the signed manifest before starting the environment. Your phone keeps the projects and conversations.
 
 This independent distribution runs the original [T3 Code release](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16) by T3 Tools. No coding agent is preinstalled. Open the T3 Code welcome screen to choose a supported agent, install it and connect your own account. Each provider sets its own pricing and usage limits. The upstream projects retain their original licenses.
 
