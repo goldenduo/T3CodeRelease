@@ -1,7 +1,22 @@
 {
-  "ubuntu.7z": ["b5926b374f5fa24ce6e199f0aeefce81420980efcde51e4578bcdc4071c1b432", "https://raw.githubusercontent.com/goldenduo/DeepSeekRelease/master/202611122335/arm64-v8a/ubuntu.7z"],
-  "lite.7z": ["f8056a4479c934fa82538d1f1f1e44033df3dfa270943088be9994d9fa2f00fd", "https://raw.githubusercontent.com/goldenduo/DeepSeekRelease/master/202611122335/arm64-v8a/lite.7z"],
-  "t3.tar.gz": ["44663d582c950774ef9fb1507349d96102dd3e71f5b728a88e20acf67b447c04", "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz"],
-  "codex.tgz": ["bdc7e9f5645badfaac5af26f147e7c885bab95e98662c4d4d49fccffb0f90b1c", "https://registry.npmjs.org/@openai/codex/-/codex-0.177.4-linux-arm64.tgz"],
-  "opencode.tgz": ["c9d41425539eb25d55270ef97ab8ea24275f533d34d2eb08ce7101fb41207b14", "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-2.5.1.tgz"]
+  "ubuntu.7z": [
+    "b5926b374f5fa24ce6e199f0aeefce81420980efcde51e4578bcdc4071c1b432",
+    "https://raw.githubusercontent.com/goldenduo/DeepSeekRelease/master/202611122335/arm64-v8a/ubuntu.7z"
+  ],
+  "lite.7z": [
+    "f8056a4479c934fa82538d1f1f1e44033df3dfa270943088be9994d9fa2f00fd",
+    "https://raw.githubusercontent.com/goldenduo/DeepSeekRelease/master/202611122335/arm64-v8a/lite.7z"
+  ],
+  "t3.tar.gz": [
+    "44663d582c950774ef9fb1507349d96102dd3e71f5b728a88e20acf67b447c04",
+    "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz"
+  ],
+  "node.tar.gz": [
+    "589f5b6dd4fcfee4dfda73013903c966abaa8abd93dbc9d436544e472b4f0e74",
+    "https://nodejs.org/dist/v24.16.0/node-v24.16.0-linux-arm64.tar.gz"
+  ],
+  "unzip.deb": [
+    "6c03087d20f67ec7333b65090e4bbcb7f680d4c045b1e81c8421634e87297d23",
+    "https://ports.ubuntu.com/ubuntu-ports/pool/main/u/unzip/unzip_6.0-28ubuntu4.1_arm64.deb"
+  ]
 }

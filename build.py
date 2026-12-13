@@ -36,7 +36,7 @@ def build(cache, out):
             raise ValueError("Wrong input digest: " + name)
     for name in ("ubuntu", "lite"):
         shutil.copyfile(cache / (name + ".7z"), out / (name + ".7z"))
-    for layer, archive in (("t3", "t3.tar.gz"), ("codex", "codex.tgz"), ("opencode", "opencode.tgz")):
+    for layer, archive in (("t3", "t3.tar.gz"), ("node", "node.tar.gz")):
         with tempfile.TemporaryDirectory(prefix="pocket-t3-") as tmp:
             stage = Path(tmp) / "layer"
             dest = stage / "opt" / layer
@@ -47,15 +47,18 @@ def build(cache, out):
             if layer == "t3":
                 executable(binary, 'exec /opt/t3/t3 "$@"')
                 shutil.copyfile(HERE / "T3-LICENSE", dest / "LICENSE")
-            elif layer == "codex":
-                vendor = "/opt/codex/vendor/aarch64-unknown-linux-musl"
-                executable(binary, f'export PATH="{vendor}/codex-path:$PATH"\nexec {vendor}/bin/codex "$@"')
-                executable(binary.with_name("rg"), f'exec {vendor}/codex-path/rg "$@"')
-                for name in ("LICENSE", "NOTICE"):
-                    shutil.copyfile(HERE / ("codex." + name), dest / name)
             else:
-                executable(binary, 'exec /opt/opencode/bin/opencode "$@"')
-                shutil.copyfile(HERE / "opencode.LICENSE", dest / "LICENSE")
+                # No provider is installed. T3's setup and ACP registry can use
+                # these tools when the user explicitly chooses an agent.
+                subprocess.run(["dpkg-deb", "-x", cache / "unzip.deb", stage], check=True)
+                for tool in ("node", "npm", "npx", "corepack"):
+                    if (dest / "bin" / tool).exists():
+                        link = stage / "usr/local/bin" / tool
+                        link.parent.mkdir(parents=True, exist_ok=True)
+                        link.symlink_to("/opt/node/bin/" + tool)
+                profile = stage / "etc/profile.d/pocket.sh"
+                profile.parent.mkdir(parents=True, exist_ok=True)
+                profile.write_text('export PATH="/root/.local/bin:/root/.opencode/bin:/root/.bun/bin:/opt/node/bin:$PATH"\nexport NPM_CONFIG_PREFIX=/root/.local\n')
             pack(stage, out / (layer + ".7z"), layer)
     for archive in sorted(out.glob("*.7z")):
         print(archive.name, archive.stat().st_size, sha(archive))

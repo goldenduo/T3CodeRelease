@@ -8,9 +8,9 @@ import re
 import subprocess
 from build import sha
 
-LAYERS = ("ubuntu", "lite", "t3", "codex", "opencode")
+LAYERS = ("ubuntu", "lite", "node", "t3")
 REQUIRED = {"ubuntu": "usr/bin/bash", "lite": "usr/bin/git", "t3": "opt/t3/t3",
-            "codex": "usr/local/bin/codex", "opencode": "opt/opencode/bin/opencode"}
+            "node": "opt/node/bin/node"}
 
 
 def inspect(layer, archive):
@@ -19,7 +19,7 @@ def inspect(layer, archive):
     if REQUIRED[layer] not in names or f"xermes-layer-links/{layer}.tsv" not in names:
         raise ValueError(f"Incomplete {layer} layer")
     for path in names:
-        if (path.startswith("/") or ".." in path.split("/") or
+        if (path.startswith(("opt/codex/", "opt/opencode/")) or Path(path).name in {"codex", "opencode", "claude", "cursor-agent", "copilot"} or path.startswith("/") or ".." in path.split("/") or
                 re.search(r"(^|/)(?:opencode\.db|state\.sqlite|auth\.json|\.env$|id_ed25519|ssh_host_.*key)",path)
                 or path.startswith(("root/.t3/", "root/.codex/", "root/.local/share/opencode/", "root/workspace/"))):
             raise ValueError(f"Rejecting unsafe path or private state in {layer}")
@@ -33,7 +33,7 @@ def main():
     p.add_argument("--signing", type=Path, default=Path(os.environ.get('POCKET_T3_SIGNING',Path.home()/'.local/share/pocket-t3/signing')))
     a = p.parse_args()
     manifest = dict(schema=1, package="com.userdeep.t3code", revision=a.revision,
-                    t3="0.1.16", codex="0.177.4", opencode="2.5.1", arch="arm64-v8a",
+                    t3="0.1.16", node="24.16.0", arch="arm64-v8a",
                     layers=[inspect(layer, a.out/(layer+".7z")) for layer in LAYERS])
     data = json.dumps(manifest, separators=(',', ':')).encode()
     signature = subprocess.check_output(["openssl", "dgst", "-sha256", "-sign", a.signing/"runtime.pem"], input=data)
