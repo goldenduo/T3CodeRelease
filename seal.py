@@ -1,4 +1,4 @@
-"""Inspect the five distributions and sign their checksums, sizes, versions and build number."""
+"""Inspect the runtime layers and sign their checksums, sizes, versions and build number."""
 import argparse
 from base64 import b64encode
 import json
@@ -19,8 +19,10 @@ def inspect(layer, archive):
     if REQUIRED[layer] not in names or f"xermes-layer-links/{layer}.tsv" not in names:
         raise ValueError(f"Incomplete {layer} layer")
     for path in names:
-        if (path.startswith(("opt/codex/", "opt/opencode/")) or Path(path).name in {"codex", "opencode", "claude", "cursor-agent", "copilot"} or path.startswith("/") or ".." in path.split("/") or
-                re.search(r"(^|/)(?:opencode\.db|state\.sqlite|auth\.json|\.env$|id_ed25519|ssh_host_.*key)",path)
+        if path.startswith(("home/", "root/")) and path not in ("root/.profile", "root/.bashrc"):
+            raise ValueError(f"Refusing user home content in {layer}")
+        if (path.startswith(("opt/codex/", "opt/opencode/")) or Path(path).name in {"codex", "opencode", "claude", "cursor-agent", "copilot", "gemini", "agy"} or path.startswith("/") or ".." in path.split("/") or
+                re.search(r"(^|/)(?:opencode\.db|state(?:v2)?\.sqlite|auth\.json|\.env$|id_ed25519|ssh_host_.*key)",path)
                 or path.startswith(("root/.t3/", "root/.codex/", "root/.local/share/opencode/", "root/workspace/"))):
             raise ValueError(f"Rejecting unsafe path or private state in {layer}")
     return dict(name=layer, size=archive.stat().st_size, sha256=sha(archive))
@@ -32,6 +34,9 @@ def main():
     p.add_argument("--revision", type=int, required=True)
     p.add_argument("--signing", type=Path, default=Path(os.environ.get('POCKET_T3_SIGNING',Path.home()/'.local/share/pocket-t3/signing')))
     a = p.parse_args()
+    archives = {f.stem for f in a.out.glob("*.7z")}
+    if archives != set(LAYERS) or a.revision < 1:
+        raise ValueError("Expected only the four agent-free layers and a positive revision")
     manifest = dict(schema=1, package="com.userdeep.t3code", revision=a.revision,
                     t3="0.1.16", node="24.16.0", arch="arm64-v8a",
                     layers=[inspect(layer, a.out/(layer+".7z")) for layer in LAYERS])
